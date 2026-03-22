@@ -11,8 +11,6 @@ variables:
 
 default:
   interruptible: true
-  tags:
-    - local
 
 before_script:
   - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
