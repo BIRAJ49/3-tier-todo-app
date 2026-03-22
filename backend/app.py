@@ -149,6 +149,10 @@ def create_app():
     def index():
         return jsonify({"message": "Todo API is running"}), 200
 
+    @app.get("/healthz")
+    def healthz():
+        return jsonify({"status": "ok"}), 200
+
     return app
 
 

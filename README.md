@@ -98,3 +98,46 @@ curl -X POST http://localhost:5000/items \
   }
 }
 ```
+
+## GitHub Actions CI/CD
+
+This repo now includes a GitHub Actions workflow at [.github/workflows/ci-cd.yml](/Users/biraj49/k8s/3-tier-app/.github/workflows/ci-cd.yml).
+
+### What it does
+
+- On every pull request to `main`, it:
+  - builds the frontend with `npm run build`
+  - runs backend API tests against a temporary PostgreSQL service
+  - builds both Docker images to catch Dockerfile issues
+- On every push to `main`, it does the same CI checks and then:
+  - pushes `todo-backend` and `todo-frontend` images to Docker Hub
+  - tags each image as `latest` and `sha-<commit-sha>`
+  - deploys the Kubernetes manifests in `k8s/` if a kubeconfig secret is configured
+
+### GitHub secrets you need
+
+- `DOCKERHUB_USERNAME`: your Docker Hub username
+- `DOCKERHUB_TOKEN`: a Docker Hub access token with permission to push images
+- `KUBE_CONFIG`: optional raw kubeconfig content for your Kubernetes cluster
+
+If `DOCKERHUB_USERNAME` or `DOCKERHUB_TOKEN` is missing, the workflow skips image publishing.
+
+If `KUBE_CONFIG` is missing, the workflow skips the Kubernetes deploy step.
+
+### What you need to do
+
+1. Push this repository to GitHub.
+2. In GitHub, go to `Settings > Secrets and variables > Actions`.
+3. Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+4. Add `KUBE_CONFIG` if you want automatic deployment after image publish.
+5. Make sure your default deployment branch is `main`.
+6. Push to `main` or open a pull request targeting `main`.
+
+### Deployment behavior
+
+The deploy job applies the manifests in `k8s/` and then updates the running deployments to:
+
+- `<DOCKERHUB_USERNAME>/todo-backend:sha-<commit-sha>`
+- `<DOCKERHUB_USERNAME>/todo-frontend:sha-<commit-sha>`
+
+That means your cluster will always roll forward to the exact image built from the commit that triggered the workflow.
