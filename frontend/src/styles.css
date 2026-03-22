@@ -1,0 +1,280 @@
+:root {
+  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  color: #14213d;
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.35), transparent 28%),
+    linear-gradient(135deg, #f7f3e8 0%, #d8ebff 55%, #fff8ef 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel-bg: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(20, 33, 61, 0.12);
+  --primary: #ef5b2a;
+  --primary-dark: #b93e16;
+  --secondary: #0f766e;
+  --muted: #52607a;
+  --danger: #b42318;
+  --success: #166534;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.hero {
+  margin-bottom: 2rem;
+}
+
+.hero-copy {
+  max-width: 720px;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.95;
+}
+
+.hero-text {
+  max-width: 620px;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.panel {
+  backdrop-filter: blur(14px);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  box-shadow: 0 24px 50px rgba(20, 33, 61, 0.12);
+  padding: 1.5rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.todo-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.todo-form label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+
+.todo-form input,
+.todo-form textarea {
+  width: 100%;
+  border: 1px solid rgba(20, 33, 61, 0.14);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: #14213d;
+}
+
+.todo-form input:focus,
+.todo-form textarea:focus {
+  outline: 2px solid rgba(239, 91, 42, 0.2);
+  border-color: rgba(239, 91, 42, 0.4);
+}
+
+.todo-form button,
+.secondary {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 700;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.todo-form button {
+  background: linear-gradient(135deg, var(--primary) 0%, #ff9f1c 100%);
+  color: white;
+}
+
+.todo-form button:hover,
+.secondary:hover {
+  transform: translateY(-1px);
+}
+
+.todo-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.secondary {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--secondary);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.todo-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.todo-card {
+  border-radius: 20px;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(237, 244, 255, 0.88)
+  );
+  border: 1px solid rgba(20, 33, 61, 0.08);
+}
+
+.todo-card h3 {
+  margin: 0.4rem 0 0.55rem;
+  font-size: 1.1rem;
+}
+
+.todo-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.todo-card.completed {
+  opacity: 0.78;
+}
+
+.todo-card.completed h3,
+.todo-card.completed p {
+  text-decoration: line-through;
+}
+
+.todo-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.todo-id {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.complete-btn {
+  margin-top: 0;
+}
+
+.complete-btn:disabled {
+  opacity: 0.75;
+}
+
+.danger-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.danger-btn:hover {
+  transform: translateY(-1px);
+}
+
+.danger-btn:disabled {
+  opacity: 0.75;
+}
+
+.message {
+  margin-top: 1rem;
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+}
+
+.message.success {
+  background: rgba(22, 101, 52, 0.1);
+  color: var(--success);
+}
+
+.message.error {
+  background: rgba(180, 35, 24, 0.08);
+  color: var(--danger);
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding-top: 2rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
